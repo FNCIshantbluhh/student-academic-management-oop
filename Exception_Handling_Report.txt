@@ -1,0 +1,6 @@
+Exception Handling Report - Unit 4 OOP Project
+1. Invalid marks or attendance (non-numeric, non-finite, below 0, or above 100): Raises ValueError; the menu catches it and continues. Both values are checked before a subject record is changed.
+2. Missing student roll number or unenrolled subject: Raises KeyError and is reported without ending the program.
+3. Duplicate or blank roll number, blank subject code, or invalid subject credits: Raises ValueError.
+4. Missing students.csv on first launch: Starts with an empty system. File and malformed CSV errors are reported while the menu stays available.
+5. Invalid menu choice: Prompts the user to select an option from 1 to 9.

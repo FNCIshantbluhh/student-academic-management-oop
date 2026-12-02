@@ -1,0 +1,31 @@
+CLASS AcademicEntity:
+    REQUIRE subclasses to implement display_report()
+
+CLASS Person INHERITS AcademicEntity:
+    STORE name and department
+    PROVIDE read-only name and department properties
+
+CLASS Student INHERITS Person:
+    CONSTRUCTOR(roll, name, department):
+        VALIDATE roll is not blank
+        INITIALIZE subjects, examination, and attendance objects
+    METHOD enroll_subject(subject): STORE subject by code
+    METHOD enter_mark(code, score): VALIDATE subject and score; store mark
+    METHOD record_attendance(code, percentage): VALIDATE subject and percentage; store attendance
+    METHOD display_report(): COMPUTE averages and grade; RETURN student and subject summary
+
+CLASS AcademicSystem:
+    METHOD add_student(roll, name, department): VALIDATE unique roll; create and store Student
+    METHOD search_student(roll): RETURN matching student or RAISE KeyError
+    METHOD update_student(roll, name, department): UPDATE non-blank details
+    METHOD delete_student(roll): REMOVE matching student or RAISE KeyError
+    METHOD add_marks_for_student(...): VALIDATE student, subject, marks, and attendance; store values
+    METHOD generate_report_file(roll): WRITE student's report to report_<roll>.txt
+    METHOD save_to_files(): WRITE students, marks, and attendance CSV files
+    METHOD load_from_files(): READ CSV files and rebuild Student objects and their records
+
+MAIN:
+    LOAD CSV data when available
+    REPEAT: show menu and call the selected AcademicSystem operation
+    CATCH expected input, record, and file errors; continue the menu
+    ON exit: save all data and stop
